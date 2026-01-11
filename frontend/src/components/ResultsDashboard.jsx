@@ -371,7 +371,7 @@ export const ResultsDashboard = ({ answers, onRestart, onExport }) => {
                 <FileText className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                 <h3 className="font-semibold text-foreground mb-2">No Specific Recommendations</h3>
                 <p className="text-muted-foreground max-w-md mx-auto">
-                  Based on your answers, we couldn't identify specific AI methods. 
+                  Based on your answers, we couldn&apos;t identify specific AI methods. 
                   Consider reviewing your data availability and process requirements.
                 </p>
               </div>

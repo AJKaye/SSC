@@ -176,7 +176,7 @@ export const LandingPage = ({ onStart }) => {
                 Bridge the Gap Between Business & AI
               </h2>
               <p className="text-muted-foreground mb-8">
-                You don't need to be a data scientist to identify AI opportunities. Our questionnaire 
+                You don&apos;t need to be a data scientist to identify AI opportunities. Our questionnaire 
                 translates technical AI concepts into business language, helping you make informed 
                 recommendations.
               </p>
