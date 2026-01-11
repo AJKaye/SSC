@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,10 @@ export const QuestionnaireWizard = ({ onComplete }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   const currentSection = SECTIONS[currentStep];
-  const currentQuestions = QUESTIONS[currentSection.id] || [];
+  const currentQuestions = useMemo(() => 
+    QUESTIONS[currentSection.id] || [], 
+    [currentSection.id]
+  );
   const currentQuestion = currentQuestions[currentQuestionIndex];
 
   // Calculate overall progress
