@@ -112,9 +112,12 @@ export const LandingPage = ({ onStart, onViewSaved, hasSession }) => {
                   isHovered && "translate-x-1"
                 )} />
               </Button>
-              <Button size="xl" variant="outline">
-                Learn More
-              </Button>
+              {hasSession && onViewSaved && (
+                <Button size="xl" variant="outline" onClick={onViewSaved} className="gap-2">
+                  <FolderOpen className="w-5 h-5" />
+                  View Saved
+                </Button>
+              )}
             </div>
 
             {/* Quick Stats */}
