@@ -12,7 +12,8 @@ import {
   BarChart3,
   CheckCircle2,
   Layers,
-  Zap
+  Zap,
+  FolderOpen
 } from 'lucide-react';
 
 const features = [
@@ -42,11 +43,11 @@ const benefits = [
   'Structured methodology for AI opportunity analysis',
   'Real-time AI method recommendations',
   'Business-friendly language (no data science jargon)',
-  'Exportable assessment reports',
-  'Prioritization framework for implementation'
+  'Exportable assessment reports (PDF & JSON)',
+  'Save and resume assessments anytime'
 ];
 
-export const LandingPage = ({ onStart }) => {
+export const LandingPage = ({ onStart, onViewSaved, hasSession }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
