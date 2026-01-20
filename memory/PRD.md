@@ -14,14 +14,23 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
 - Clear value proposition and feature highlights
 - Quick stats: 6 Assessment Sections, 10+ AI Methods, ~10min completion time
 - Call-to-action to start assessment
+- **"View Saved" button** to access saved assessments
 - Sample assessment preview showing expected output
 
-### 2. Multi-Step Questionnaire Wizard (6 Sections)
+### 2. Session Management & Persistence
+- **Automatic session creation** on first visit
+- **Session token stored in localStorage** for persistence
+- Assessments automatically linked to user sessions
+- **Auto-save functionality** - assessments saved after completing intro section
+- Resume in-progress assessments anytime
+
+### 3. Multi-Step Questionnaire Wizard (6 Sections)
 
 #### Section 1: Process Overview
 - Process name input (used for report naming)
 - Process description
 - Department selection
+- **Auto-creates assessment in database after completion**
 
 #### Section 2: Data Availability & Quality
 - Data volume assessment (Minimal to Large scale)
@@ -54,7 +63,16 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
 - Current pain points (open text)
 - Success metrics definition
 
-### 3. Real-Time AI Indicators
+### 4. Saved Assessments Dashboard
+- **View all saved assessments** (in-progress and completed)
+- Status badges (In Progress / Completed)
+- **Preview scores** for completed assessments
+- **Continue button** to resume in-progress assessments
+- **View Results** for completed assessments
+- **Delete functionality** with confirmation dialog
+- Empty state with call-to-action for new users
+
+### 5. Real-Time AI Indicators
 - As users answer questions, relevant AI methods are highlighted
 - Color-coded badges by category:
   - **Blue:** Supervised Learning (Regression, Classification, Time Series)
@@ -62,7 +80,7 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
   - **Green:** Generative AI (NLP, LLM, RAG)
   - **Orange:** Data-related recommendations
 
-### 4. Results Dashboard
+### 6. Results Dashboard
 - **Summary Cards:**
   - Data Readiness Score (0-100)
   - Implementation Priority Score (0-100)
@@ -77,16 +95,41 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
 - **Category Breakdown:** Grouped recommendations by AI type
 
 - **Export Functionality:**
+  - **PDF Export** - Professional formatted PDF report with SS&C branding
+  - **JSON Export** - Complete assessment data in JSON format
   - Auto-suggested filename based on process name
-  - JSON export with complete assessment data
 
 ## Technical Architecture
+
+### Backend Stack (FastAPI + MongoDB)
+- **FastAPI** REST API with async MongoDB
+- **Motor** for async MongoDB operations
+- **ReportLab** for PDF generation
+- Session management with UUID tokens
+- Assessment CRUD operations
+
+### API Endpoints
+```
+POST   /api/sessions                    - Create new session
+GET    /api/sessions/{token}            - Get session by token
+
+POST   /api/assessments                 - Create assessment
+GET    /api/assessments                 - List assessments (with filters)
+GET    /api/assessments/{id}            - Get assessment
+PUT    /api/assessments/{id}            - Update assessment
+DELETE /api/assessments/{id}            - Delete assessment
+POST   /api/assessments/{id}/complete   - Complete assessment with results
+
+GET    /api/assessments/{id}/export/pdf  - Download PDF report
+GET    /api/assessments/{id}/export/json - Download JSON export
+```
 
 ### Frontend Stack
 - React.js with hooks
 - Tailwind CSS for styling
 - Shadcn/UI component library
 - Lucide React for icons
+- Sonner for toast notifications
 
 ### Design System
 - **Primary Color:** SS&C Blue (#0077C8 / HSL: 204 100% 39%)
@@ -99,16 +142,24 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
 ```
 /app/frontend/src/
 ├── App.js                          # Main app with state management
+├── services/
+│   └── api.js                      # API service layer
 ├── components/
-│   ├── LandingPage.jsx            # Welcome page
-│   ├── QuestionnaireWizard.jsx    # Multi-step form controller
-│   ├── QuestionCard.jsx           # Individual question renderer
-│   ├── StepIndicator.jsx          # Progress stepper
-│   ├── AIIndicator.jsx            # AI method badges/panels
-│   └── ResultsDashboard.jsx       # Final results view
+│   ├── LandingPage.jsx             # Welcome page
+│   ├── SavedAssessments.jsx        # Saved assessments dashboard
+│   ├── QuestionnaireWizard.jsx     # Multi-step form controller
+│   ├── QuestionCard.jsx            # Individual question renderer
+│   ├── StepIndicator.jsx           # Progress stepper
+│   ├── AIIndicator.jsx             # AI method badges/panels
+│   └── ResultsDashboard.jsx        # Final results view
 ├── data/
-│   └── questionnaireData.js       # Questions, AI methods, and logic
-└── index.css                      # Design system tokens
+│   └── questionnaireData.js        # Questions, AI methods, and logic
+└── index.css                       # Design system tokens
+
+/app/backend/
+├── server.py                       # FastAPI application with all endpoints
+├── requirements.txt                # Python dependencies
+└── .env                            # Environment configuration
 ```
 
 ## AI Method Coverage
@@ -126,20 +177,52 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
 | Generative | RAG | Knowledge base querying |
 | Generative | Content Generation | Drafting, writing, code |
 
-## Mock Functionality Note
-This is a **frontend prototype** with mock data. Key behaviors:
-- All data is stored in browser state (not persisted to backend)
-- Export creates a downloadable JSON file client-side
-- AI recommendations are calculated based on answer patterns
-- No user authentication or data persistence
+## Data Models
 
-## Future Enhancements (Out of Scope)
-- Backend persistence for assessments
-- User accounts and saved assessments
-- PDF export with formatted report
-- Team collaboration features
-- Integration with AI platform for actual implementation guidance
+### Session
+```json
+{
+  "id": "uuid",
+  "session_token": "uuid",
+  "name": "optional",
+  "email": "optional",
+  "created_at": "datetime",
+  "last_active": "datetime"
+}
+```
+
+### Assessment
+```json
+{
+  "id": "uuid",
+  "session_id": "uuid",
+  "process_name": "string",
+  "process_description": "string",
+  "department": "string",
+  "answers": {},
+  "results": {
+    "data_readiness_score": 0,
+    "priority_score": 0,
+    "ai_opportunities_count": 0,
+    "recommendations": [],
+    "time_spent_hours": 0,
+    "error_cost": "string",
+    "scalability": "string"
+  },
+  "status": "in_progress | completed",
+  "created_at": "datetime",
+  "updated_at": "datetime",
+  "completed_at": "datetime | null"
+}
+```
 
 ## Browser Compatibility
 - Modern browsers (Chrome, Firefox, Safari, Edge)
 - Mobile responsive design tested on 400px+ viewport widths
+
+## Future Enhancements (Out of Scope)
+- User authentication with email/password
+- Team collaboration and sharing
+- Assessment templates
+- Comparison of multiple assessments
+- Integration with project management tools
