@@ -18,7 +18,9 @@ import {
   Database,
   Layers,
   FileText,
-  BarChart3
+  BarChart3,
+  FileDown,
+  FileJson
 } from 'lucide-react';
 
 const categoryConfig = {
@@ -42,7 +44,14 @@ const categoryConfig = {
   }
 };
 
-export const ResultsDashboard = ({ answers, onRestart, onExport }) => {
+export const ResultsDashboard = ({ 
+  answers, 
+  results: providedResults,
+  assessmentId,
+  onRestart, 
+  onExportPDF,
+  onExportJSON 
+}) => {
   const processName = answers?.intro?.processName || 'Untitled Process';
   const suggestedFileName = generateSuggestedFileName(processName);
 
