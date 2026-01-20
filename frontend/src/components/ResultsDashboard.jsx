@@ -461,13 +461,25 @@ export const ResultsDashboard = ({
               <p className="text-sm text-muted-foreground">
                 Suggested filename: <code className="bg-secondary px-2 py-0.5 rounded text-xs">{suggestedFileName}</code>
               </p>
+              {assessmentId && (
+                <p className="text-xs text-success mt-1">
+                  <CheckCircle2 className="w-3 h-3 inline mr-1" />
+                  Saved to server
+                </p>
+              )}
             </div>
-            <div className="flex gap-3">
+            <div className="flex gap-3 flex-wrap justify-center">
               <Button variant="outline" onClick={onRestart}>
                 Start New Assessment
               </Button>
-              <Button onClick={handleExport} className="gap-2">
-                <Download className="w-4 h-4" />
+              {assessmentId && onExportPDF && (
+                <Button variant="outline" onClick={onExportPDF} className="gap-2">
+                  <FileDown className="w-4 h-4" />
+                  Export PDF
+                </Button>
+              )}
+              <Button onClick={onExportJSON} className="gap-2">
+                <FileJson className="w-4 h-4" />
                 Export JSON
               </Button>
             </div>
