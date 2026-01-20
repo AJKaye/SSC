@@ -260,10 +260,10 @@ export const ResultsDashboard = ({
             </CardHeader>
             <CardContent>
               <div className="flex items-end gap-2 mb-3">
-                <span className="text-4xl font-bold text-success">{impactMetrics.priorityScore}</span>
+                <span className="text-4xl font-bold text-success">{finalPriorityScore}</span>
                 <span className="text-muted-foreground mb-1">/100</span>
               </div>
-              <Progress value={impactMetrics.priorityScore} className="h-2 mb-3" />
+              <Progress value={finalPriorityScore} className="h-2 mb-3" />
               <div className="flex gap-2 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Clock className="w-3 h-3" />
@@ -288,7 +288,7 @@ export const ResultsDashboard = ({
             </CardHeader>
             <CardContent>
               <div className="flex items-end gap-2 mb-3">
-                <span className="text-4xl font-bold text-accent">{topRecommendations.length}</span>
+                <span className="text-4xl font-bold text-accent">{finalRecommendations.length}</span>
                 <span className="text-muted-foreground mb-1">methods identified</span>
               </div>
               <div className="flex gap-2">
@@ -315,9 +315,9 @@ export const ResultsDashboard = ({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {topRecommendations.length > 0 ? (
+            {finalRecommendations.length > 0 ? (
               <div className="space-y-4">
-                {topRecommendations.map((rec, index) => (
+                {finalRecommendations.map((rec, index) => (
                   <div 
                     key={rec.id}
                     className={cn(
