@@ -181,29 +181,10 @@ export const ResultsDashboard = ({
     };
   }, [answers]);
 
-  const handleExport = () => {
-    const exportData = {
-      processName,
-      generatedAt: new Date().toISOString(),
-      recommendations: topRecommendations,
-      impactMetrics,
-      dataReadiness,
-      answers
-    };
-    
-    // Create downloadable JSON
-    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${suggestedFileName}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    
-    if (onExport) onExport(exportData);
-  };
+  // Use provided results or calculated ones
+  const finalDataReadiness = providedResults?.data_readiness_score ?? dataReadiness.overallScore;
+  const finalPriorityScore = providedResults?.priority_score ?? impactMetrics.priorityScore;
+  const finalRecommendations = providedResults?.recommendations ?? topRecommendations;
 
   return (
     <div className="min-h-screen bg-background">
@@ -221,10 +202,18 @@ export const ResultsDashboard = ({
               <p className="text-sm text-muted-foreground">{processName}</p>
             </div>
           </div>
-          <Button onClick={handleExport} className="gap-2">
-            <Download className="w-4 h-4" />
-            Export Report
-          </Button>
+          <div className="flex items-center gap-2">
+            {assessmentId && onExportPDF && (
+              <Button onClick={onExportPDF} variant="outline" className="gap-2">
+                <FileDown className="w-4 h-4" />
+                PDF
+              </Button>
+            )}
+            <Button onClick={onExportJSON} className="gap-2">
+              <FileJson className="w-4 h-4" />
+              JSON
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -242,10 +231,10 @@ export const ResultsDashboard = ({
             </CardHeader>
             <CardContent>
               <div className="flex items-end gap-2 mb-3">
-                <span className="text-4xl font-bold text-primary">{dataReadiness.overallScore}</span>
+                <span className="text-4xl font-bold text-primary">{finalDataReadiness}</span>
                 <span className="text-muted-foreground mb-1">/100</span>
               </div>
-              <Progress value={dataReadiness.overallScore} className="h-2 mb-3" />
+              <Progress value={finalDataReadiness} className="h-2 mb-3" />
               <div className="flex flex-wrap gap-1">
                 {dataReadiness.hasStructured && (
                   <Badge variant="outline" className="text-xs">Structured</Badge>
