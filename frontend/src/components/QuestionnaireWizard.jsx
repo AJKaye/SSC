@@ -84,10 +84,32 @@ export const QuestionnaireWizard = ({ onComplete, onCreateAssessment, existingAs
         [questionId]: value
       }
     }));
-  }, [currentSection.id]);
+
+    // Create assessment when process name is provided (first question)
+    if (currentSection.id === 'intro' && questionId === 'processName' && value && !assessmentId && onCreateAssessment) {
+      onCreateAssessment(value, '', '').then(assessment => {
+        if (assessment) {
+          setAssessmentId(assessment.id);
+        }
+      });
+    }
+  }, [currentSection.id, assessmentId, onCreateAssessment]);
 
   // Navigation handlers
-  const goToNextQuestion = useCallback(() => {
+  const goToNextQuestion = useCallback(async () => {
+    // Auto-create assessment after intro section is complete
+    if (currentSection.id === 'intro' && currentQuestionIndex === currentQuestions.length - 1 && !assessmentId && onCreateAssessment) {
+      const introAnswers = answers.intro || {};
+      const assessment = await onCreateAssessment(
+        introAnswers.processName || 'Untitled Process',
+        introAnswers.processDescription || '',
+        introAnswers.processDepartment || ''
+      );
+      if (assessment) {
+        setAssessmentId(assessment.id);
+      }
+    }
+
     if (currentQuestionIndex < currentQuestions.length - 1) {
       setAnimationDirection('right');
       setCurrentQuestionIndex(prev => prev + 1);
@@ -102,7 +124,7 @@ export const QuestionnaireWizard = ({ onComplete, onCreateAssessment, existingAs
       setCompletedSteps(prev => [...new Set([...prev, currentStep])]);
       onComplete(answers);
     }
-  }, [currentQuestionIndex, currentQuestions.length, currentStep, answers, onComplete]);
+  }, [currentQuestionIndex, currentQuestions.length, currentStep, answers, onComplete, currentSection.id, assessmentId, onCreateAssessment]);
 
   const goToPrevQuestion = useCallback(() => {
     if (currentQuestionIndex > 0) {
