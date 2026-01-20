@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,8 @@ import {
   Target,
   Layers,
   Sparkles,
-  BarChart3
+  BarChart3,
+  Save
 } from 'lucide-react';
 
 const sectionIcons = {
@@ -27,12 +28,22 @@ const sectionIcons = {
   impact: BarChart3
 };
 
-export const QuestionnaireWizard = ({ onComplete }) => {
+export const QuestionnaireWizard = ({ onComplete, onCreateAssessment, existingAssessment }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState([]);
-  const [answers, setAnswers] = useState({});
+  const [answers, setAnswers] = useState(existingAssessment?.answers || {});
   const [animationDirection, setAnimationDirection] = useState('right');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [assessmentId, setAssessmentId] = useState(existingAssessment?.id || null);
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Load existing assessment answers
+  useEffect(() => {
+    if (existingAssessment?.answers) {
+      setAnswers(existingAssessment.answers);
+      setAssessmentId(existingAssessment.id);
+    }
+  }, [existingAssessment]);
 
   const currentSection = SECTIONS[currentStep];
   const currentQuestions = useMemo(() => 
