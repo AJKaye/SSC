@@ -123,15 +123,15 @@ export const LandingPage = ({ onStart, onViewSaved, hasSession }) => {
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-border/50">
               <div>
-                <p className="text-3xl font-bold text-primary mb-1">6</p>
+                <p className="text-3xl font-bold text-primary mb-1">7</p>
                 <p className="text-sm text-muted-foreground">Assessment Sections</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-primary mb-1">10+</p>
+                <p className="text-3xl font-bold text-primary mb-1">14</p>
                 <p className="text-sm text-muted-foreground">AI Methods Covered</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-primary mb-1">~10min</p>
+                <p className="text-3xl font-bold text-primary mb-1">~12min</p>
                 <p className="text-sm text-muted-foreground">To Complete</p>
               </div>
             </div>
