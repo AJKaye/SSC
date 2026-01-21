@@ -97,7 +97,8 @@ export const AIIndicatorPanel = ({ indicators = [], className }) => {
   const categoryLabels = {
     supervised: 'Supervised Learning',
     unsupervised: 'Unsupervised Learning',
-    generative: 'Generative AI'
+    generative: 'NLP & Generative AI',
+    specialized: 'Specialized AI Methods'
   };
 
   return (
