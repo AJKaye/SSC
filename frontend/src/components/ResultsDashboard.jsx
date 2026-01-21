@@ -477,12 +477,10 @@ export const ResultsDashboard = ({
               <Button variant="outline" onClick={onRestart}>
                 Start New Assessment
               </Button>
-              {assessmentId && onExportPDF && (
-                <Button variant="outline" onClick={onExportPDF} className="gap-2">
-                  <FileDown className="w-4 h-4" />
-                  Export PDF
-                </Button>
-              )}
+              <Button variant="outline" onClick={onExportPDF} className="gap-2">
+                <FileDown className="w-4 h-4" />
+                Export PDF
+              </Button>
               <Button onClick={onExportJSON} className="gap-2">
                 <FileJson className="w-4 h-4" />
                 Export JSON
