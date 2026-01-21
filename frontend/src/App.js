@@ -7,6 +7,8 @@ import { QuestionnaireWizard } from '@/components/QuestionnaireWizard';
 import { ResultsDashboard } from '@/components/ResultsDashboard';
 import { SavedAssessments } from '@/components/SavedAssessments';
 import * as api from '@/services/api';
+import { jsPDF } from 'jspdf';
+import 'jspdf-autotable';
 
 // Application states
 const APP_STATES = {
