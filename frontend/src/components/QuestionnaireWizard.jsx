@@ -16,7 +16,7 @@ import {
   Layers,
   Sparkles,
   BarChart3,
-  Save
+  Zap
 } from 'lucide-react';
 
 const sectionIcons = {
@@ -25,6 +25,7 @@ const sectionIcons = {
   supervised: Target,
   unsupervised: Layers,
   generative: Sparkles,
+  specialized: Zap,
   impact: BarChart3
 };
 
