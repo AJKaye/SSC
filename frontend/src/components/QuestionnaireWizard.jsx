@@ -250,6 +250,7 @@ export const QuestionnaireWizard = ({ onComplete, onCreateAssessment, existingAs
                 question={currentQuestion}
                 value={currentAnswer}
                 onChange={(value) => handleAnswerChange(currentQuestion.id, value)}
+                onNext={goToNextQuestion}
                 showIndicators={true}
                 animationDirection={animationDirection}
               />
