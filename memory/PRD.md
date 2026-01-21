@@ -171,20 +171,38 @@ GET    /api/assessments/{id}/export/json - Download JSON export
 └── .env                            # Environment configuration
 ```
 
-## AI Method Coverage
+## Complete AI Method Coverage (14 Methods)
 
-| Category | Method | Indicators |
-|----------|--------|------------|
-| Supervised | Regression Models | Numeric predictions, large data |
-| Supervised | Classification | Categorization, binary/multi-class |
-| Supervised | Time Series Forecasting | Sequential data, forecasting needs |
-| Supervised | Computer Vision | Image data, document scanning |
-| Unsupervised | K-Means Clustering | Segmentation without labels |
-| Unsupervised | Anomaly Detection | Fraud, outliers, rare events |
-| Generative | NLP/Text Extraction | Document processing |
-| Generative | LLM Summarization | Long document analysis |
-| Generative | RAG | Knowledge base querying |
-| Generative | Content Generation | Drafting, writing, code |
+### Supervised Learning (5 Methods)
+| Method | Description | Triggered By |
+|--------|-------------|--------------|
+| **Regression Models** | Linear/Polynomial regression for continuous predictions | Numeric predictions, large data |
+| **Classification Models** | Random Forest, SVM for categorization | Binary/multi-class decisions |
+| **Time Series Forecasting** | ARIMA, Prophet, LSTM for sequential data | Time-stamped data, trends |
+| **Computer Vision** | CNN, OCR for image analysis | Images, scanned documents |
+| **Ensemble Learning** | XGBoost, Stacking for accuracy | High-stakes predictions |
+
+### Unsupervised Learning (3 Methods)
+| Method | Description | Triggered By |
+|--------|-------------|--------------|
+| **Clustering** | K-Means, DBSCAN for grouping | Segmentation without labels |
+| **Anomaly Detection** | Isolation Forests for outliers | Fraud, errors, rare events |
+| **Dimensionality Reduction** | PCA, t-SNE for feature reduction | High-dimensional data |
+
+### NLP & Generative AI (3 Methods)
+| Method | Description | Triggered By |
+|--------|-------------|--------------|
+| **Natural Language Processing** | Entity extraction, sentiment analysis | Document processing |
+| **Generative AI (LLMs)** | GPT, Claude for text generation | Content creation, summarization |
+| **RAG** | Retrieval-Augmented Generation | Knowledge base querying |
+
+### Specialized AI (4 Methods)
+| Method | Description | Triggered By |
+|--------|-------------|--------------|
+| **Recommendation Systems** | Collaborative/content filtering | Personalization needs |
+| **Reinforcement Learning** | Q-Learning, Policy Gradients | Dynamic decisions, optimization |
+| **Graph Learning** | GNN, Knowledge Graphs | Network/relationship analysis |
+| **Optimization Models** | Linear programming, genetic algorithms | Resource allocation, scheduling |
 
 ## Data Models
 
