@@ -11,7 +11,13 @@ import {
   BookOpen, 
   Search, 
   Sparkles, 
-  Eye 
+  Eye,
+  Layers,
+  Minimize2,
+  ThumbsUp,
+  Gamepad2,
+  Network,
+  Settings
 } from 'lucide-react';
 import { AI_METHODS } from '@/data/questionnaireData';
 
@@ -25,13 +31,20 @@ const iconMap = {
   BookOpen,
   Search,
   Sparkles,
-  Eye
+  Eye,
+  Layers,
+  Minimize2,
+  ThumbsUp,
+  Gamepad2,
+  Network,
+  Settings
 };
 
 const categoryVariantMap = {
   supervised: 'supervised',
   unsupervised: 'unsupervised',
   generative: 'generative',
+  specialized: 'info',
   data: 'data'
 };
 
