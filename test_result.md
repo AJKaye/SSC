@@ -143,6 +143,9 @@ frontend:
       - working: true
         agent: "testing"
         comment: "PASSED: Assessment flow with session persistence tested. Process name, description, and department selection work correctly. Auto-save functionality confirmed - assessments appear in saved list with 'In Progress' status. Form validation properly prevents progression until required fields are filled."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: UPDATED 7-SECTION WIZARD VERIFIED - Step indicator now correctly shows all 7 sections: 1) Process Overview, 2) Data Availability & Quality, 3) Prediction & Classification, 4) Pattern Discovery, 5) Content & Language, 6) Advanced AI Methods, 7) Impact Assessment. The new 'Advanced AI Methods' section (section 6) is properly implemented with specialized questions covering personalization/recommendations, optimization, network analysis, reinforcement learning, and ensemble methods. Form validation, progress tracking, and navigation all working correctly with the expanded questionnaire structure."
 
   - task: "Results Dashboard Tests"
     implemented: true
