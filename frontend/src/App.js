@@ -315,6 +315,15 @@ function App() {
   );
 }
 
+// Helper function for score rating
+function getScoreRating(score) {
+  if (score >= 80) return 'Excellent';
+  if (score >= 60) return 'Good';
+  if (score >= 40) return 'Fair';
+  if (score >= 20) return 'Needs Improvement';
+  return 'Low';
+}
+
 // Calculate results from answers
 function calculateResults(answers) {
   const methodScores = {};
