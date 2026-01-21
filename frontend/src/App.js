@@ -224,20 +224,6 @@ function App() {
     }
   }, [currentAssessment, exportLocalPDF]);
 
-  const handleExportJSON = useCallback(async () => {
-    if (currentAssessment?.id) {
-      try {
-        await api.exportAssessmentJSON(currentAssessment.id);
-        toast.success('JSON downloaded successfully');
-      } catch (error) {
-        console.error('Failed to export JSON from server, using local:', error);
-        exportLocalJSON();
-      }
-    } else {
-      exportLocalJSON();
-    }
-  }, [currentAssessment, exportLocalJSON]);
-
   const exportLocalJSON = useCallback(() => {
     if (!assessmentResults) return;
     
@@ -260,6 +246,20 @@ function App() {
     URL.revokeObjectURL(url);
     toast.success('JSON downloaded successfully');
   }, [assessmentResults]);
+
+  const handleExportJSON = useCallback(async () => {
+    if (currentAssessment?.id) {
+      try {
+        await api.exportAssessmentJSON(currentAssessment.id);
+        toast.success('JSON downloaded successfully');
+      } catch (error) {
+        console.error('Failed to export JSON from server, using local:', error);
+        exportLocalJSON();
+      }
+    } else {
+      exportLocalJSON();
+    }
+  }, [currentAssessment, exportLocalJSON]);
 
   if (isLoading) {
     return (
