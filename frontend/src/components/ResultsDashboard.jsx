@@ -20,7 +20,8 @@ import {
   FileText,
   BarChart3,
   FileDown,
-  FileJson
+  FileJson,
+  Zap
 } from 'lucide-react';
 
 const categoryConfig = {
@@ -37,10 +38,16 @@ const categoryConfig = {
     description: 'Models that discover patterns without predefined labels'
   },
   generative: {
-    label: 'Generative AI / LLMs',
+    label: 'NLP & Generative AI',
     color: 'generative',
     icon: Sparkles,
-    description: 'Large Language Models for content generation and understanding'
+    description: 'Natural Language Processing and Large Language Models'
+  },
+  specialized: {
+    label: 'Specialized AI',
+    color: 'info',
+    icon: Zap,
+    description: 'Recommendations, optimization, reinforcement learning, and graph analysis'
   }
 };
 
