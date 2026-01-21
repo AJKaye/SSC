@@ -110,7 +110,7 @@ export const ResultsDashboard = ({
     return Object.entries(methodScores)
       .filter(([_, score]) => score.count > 0)
       .sort((a, b) => b[1].count - a[1].count)
-      .slice(0, 5)
+      .slice(0, 8)
       .map(([methodId, score]) => ({
         ...AI_METHODS[methodId],
         id: methodId,
@@ -121,13 +121,13 @@ export const ResultsDashboard = ({
 
   // Group recommendations by category
   const groupedRecommendations = useMemo(() => {
-    const groups = { supervised: [], unsupervised: [], generative: [] };
+    const groups = { supervised: [], unsupervised: [], generative: [], specialized: [] };
     
     Object.entries(methodScores)
       .filter(([_, score]) => score.count > 0)
       .forEach(([methodId]) => {
         const method = AI_METHODS[methodId];
-        if (method && groups[method.category]) {
+        if (method && groups[method.category] !== undefined) {
           groups[method.category].push(methodId);
         }
       });
