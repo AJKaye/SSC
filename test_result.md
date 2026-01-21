@@ -232,9 +232,8 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Session Management Tests"
-    - "Saved Assessments Dashboard Tests"
-    - "Export Functionality Tests"
+    - "Advanced AI Methods Section Tests"
+    - "All 14 AI Methods Coverage Tests"
   stuck_tasks: []
   test_all: true
   test_priority: "sequential"
