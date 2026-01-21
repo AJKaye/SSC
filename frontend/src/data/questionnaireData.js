@@ -2,85 +2,132 @@
 // This contains all questions, options, and AI indicator mappings
 
 export const AI_METHODS = {
+  // === SUPERVISED LEARNING ===
   REGRESSION: {
     id: 'regression',
     name: 'Regression Models',
     category: 'supervised',
-    description: 'Linear/Polynomial regression for predicting continuous values',
+    description: 'Linear/Polynomial regression for predicting continuous numerical values',
     icon: 'TrendingUp',
-    useCases: ['Sales forecasting', 'Price prediction', 'Demand planning']
+    useCases: ['Sales forecasting', 'Price prediction', 'Demand planning', 'Risk scoring']
   },
   CLASSIFICATION: {
     id: 'classification',
     name: 'Classification Models',
     category: 'supervised',
-    description: 'Random Forest, Logistic Regression for categorizing data',
+    description: 'Random Forest, Logistic Regression, SVM for categorizing data into discrete classes',
     icon: 'GitBranch',
-    useCases: ['Fraud detection', 'Approval/Rejection', 'Customer churn']
+    useCases: ['Fraud detection', 'Approval/Rejection', 'Customer churn', 'Sentiment analysis']
   },
   TIME_SERIES: {
     id: 'timeSeries',
     name: 'Time Series Forecasting',
     category: 'supervised',
-    description: 'ARIMA, Prophet for sequential data prediction',
+    description: 'ARIMA, Prophet, LSTM for sequential data prediction over time',
     icon: 'Activity',
-    useCases: ['Inventory forecasting', 'Revenue prediction', 'Trend analysis']
-  },
-  CLUSTERING: {
-    id: 'clustering',
-    name: 'Clustering (K-Means)',
-    category: 'unsupervised',
-    description: 'Group similar items without predefined categories',
-    icon: 'Circle',
-    useCases: ['Customer segmentation', 'Product grouping', 'Market analysis']
-  },
-  ANOMALY_DETECTION: {
-    id: 'anomalyDetection',
-    name: 'Anomaly Detection',
-    category: 'unsupervised',
-    description: 'Isolation Forests for finding outliers and rare events',
-    icon: 'AlertTriangle',
-    useCases: ['Fraud detection', 'Error identification', 'Quality control']
-  },
-  NLP_EXTRACTION: {
-    id: 'nlpExtraction',
-    name: 'NLP / Text Extraction',
-    category: 'generative',
-    description: 'Extract structured data from unstructured documents',
-    icon: 'FileText',
-    useCases: ['Contract analysis', 'Email parsing', 'Invoice processing']
-  },
-  LLM_SUMMARIZATION: {
-    id: 'llmSummarization',
-    name: 'LLM Summarization',
-    category: 'generative',
-    description: 'Summarize long documents and extract key insights',
-    icon: 'BookOpen',
-    useCases: ['Report summarization', 'Meeting notes', 'Research synthesis']
-  },
-  RAG: {
-    id: 'rag',
-    name: 'RAG (Retrieval-Augmented Generation)',
-    category: 'generative',
-    description: 'Query knowledge bases using natural language',
-    icon: 'Search',
-    useCases: ['Knowledge search', 'FAQ automation', 'Support chatbots']
-  },
-  GENERATIVE_CONTENT: {
-    id: 'generativeContent',
-    name: 'Generative AI Content',
-    category: 'generative',
-    description: 'Generate text, code, or creative content',
-    icon: 'Sparkles',
-    useCases: ['Content creation', 'Code generation', 'Email drafting']
+    useCases: ['Inventory forecasting', 'Revenue prediction', 'Trend analysis', 'Capacity planning']
   },
   COMPUTER_VISION: {
     id: 'computerVision',
     name: 'Computer Vision',
     category: 'supervised',
-    description: 'Image and document analysis',
+    description: 'CNN, object detection, OCR for image and video analysis',
     icon: 'Eye',
-    useCases: ['Document scanning', 'Quality inspection', 'Image classification']
+    useCases: ['Document scanning', 'Quality inspection', 'Image classification', 'Facial recognition']
+  },
+  ENSEMBLE: {
+    id: 'ensemble',
+    name: 'Ensemble Learning',
+    category: 'supervised',
+    description: 'XGBoost, Random Forest, Stacking - combining multiple models for better accuracy',
+    icon: 'Layers',
+    useCases: ['Complex predictions', 'Competition-winning models', 'Risk assessment', 'Credit scoring']
+  },
+
+  // === UNSUPERVISED LEARNING ===
+  CLUSTERING: {
+    id: 'clustering',
+    name: 'Clustering',
+    category: 'unsupervised',
+    description: 'K-Means, DBSCAN, Hierarchical clustering to group similar items',
+    icon: 'Circle',
+    useCases: ['Customer segmentation', 'Product grouping', 'Market analysis', 'Behavior patterns']
+  },
+  ANOMALY_DETECTION: {
+    id: 'anomalyDetection',
+    name: 'Anomaly Detection',
+    category: 'unsupervised',
+    description: 'Isolation Forests, Autoencoders for finding outliers and rare events',
+    icon: 'AlertTriangle',
+    useCases: ['Fraud detection', 'Error identification', 'Quality control', 'Security monitoring']
+  },
+  DIMENSIONALITY_REDUCTION: {
+    id: 'dimensionalityReduction',
+    name: 'Dimensionality Reduction',
+    category: 'unsupervised',
+    description: 'PCA, t-SNE, UMAP for reducing feature complexity and visualization',
+    icon: 'Minimize2',
+    useCases: ['Feature engineering', 'Data visualization', 'Noise reduction', 'Compression']
+  },
+
+  // === GENERATIVE AI / NLP ===
+  NLP: {
+    id: 'nlp',
+    name: 'Natural Language Processing',
+    category: 'generative',
+    description: 'Text analysis, entity extraction, sentiment analysis, language understanding',
+    icon: 'FileText',
+    useCases: ['Contract analysis', 'Email parsing', 'Chatbots', 'Document classification']
+  },
+  GENERATIVE_AI: {
+    id: 'generativeAI',
+    name: 'Generative AI (LLMs)',
+    category: 'generative',
+    description: 'GPT, Claude, Gemini for text generation, summarization, and reasoning',
+    icon: 'Sparkles',
+    useCases: ['Content creation', 'Code generation', 'Summarization', 'Question answering']
+  },
+  RAG: {
+    id: 'rag',
+    name: 'RAG (Retrieval-Augmented Generation)',
+    category: 'generative',
+    description: 'Combine LLMs with knowledge bases for accurate, grounded responses',
+    icon: 'Search',
+    useCases: ['Enterprise search', 'FAQ automation', 'Support chatbots', 'Knowledge management']
+  },
+
+  // === SPECIALIZED METHODS ===
+  RECOMMENDATION: {
+    id: 'recommendation',
+    name: 'Recommendation Systems',
+    category: 'specialized',
+    description: 'Collaborative filtering, content-based filtering for personalized suggestions',
+    icon: 'ThumbsUp',
+    useCases: ['Product recommendations', 'Content personalization', 'Next best action', 'Cross-selling']
+  },
+  REINFORCEMENT: {
+    id: 'reinforcement',
+    name: 'Reinforcement Learning',
+    category: 'specialized',
+    description: 'Q-Learning, Policy Gradients for learning optimal actions through trial and error',
+    icon: 'Gamepad2',
+    useCases: ['Process optimization', 'Dynamic pricing', 'Resource allocation', 'Robotics control']
+  },
+  GRAPH_LEARNING: {
+    id: 'graphLearning',
+    name: 'Graph Learning',
+    category: 'specialized',
+    description: 'GNN, Knowledge Graphs for analyzing relationships and network structures',
+    icon: 'Network',
+    useCases: ['Fraud networks', 'Social analysis', 'Supply chain', 'Knowledge representation']
+  },
+  OPTIMIZATION: {
+    id: 'optimization',
+    name: 'Optimization Models',
+    category: 'specialized',
+    description: 'Linear programming, genetic algorithms, constraint optimization',
+    icon: 'Settings',
+    useCases: ['Route optimization', 'Resource scheduling', 'Portfolio optimization', 'Inventory management']
   }
 };
 
@@ -101,24 +148,31 @@ export const SECTIONS = [
   },
   {
     id: 'supervised',
-    title: 'Decision Making & Prediction',
+    title: 'Prediction & Classification',
     subtitle: 'Supervised Learning Opportunities',
     icon: 'Target',
-    description: 'Identify processes that involve predictions, classifications, or forecasting.'
+    description: 'Identify processes that involve predictions, classifications, or forecasting from labeled data.'
   },
   {
     id: 'unsupervised',
-    title: 'Pattern Recognition',
+    title: 'Pattern Discovery',
     subtitle: 'Unsupervised Learning Opportunities',
     icon: 'Layers',
-    description: 'Discover hidden patterns, segments, and anomalies in your data.'
+    description: 'Discover hidden patterns, segments, anomalies, and reduce data complexity.'
   },
   {
     id: 'generative',
-    title: 'Content & Reasoning',
-    subtitle: 'Generative AI & LLM Opportunities',
+    title: 'Content & Language',
+    subtitle: 'NLP & Generative AI Opportunities',
     icon: 'Sparkles',
-    description: 'Explore how Large Language Models can transform document processing and content generation.'
+    description: 'Explore how NLP and Large Language Models can transform document processing and content generation.'
+  },
+  {
+    id: 'specialized',
+    title: 'Advanced AI Methods',
+    subtitle: 'Specialized AI Opportunities',
+    icon: 'Zap',
+    description: 'Identify needs for recommendations, optimization, reinforcement learning, and graph analysis.'
   },
   {
     id: 'impact',
@@ -159,7 +213,8 @@ export const QUESTIONS = {
         { value: 'it', label: 'IT & Technology' },
         { value: 'legal', label: 'Legal & Compliance' },
         { value: 'customerService', label: 'Customer Service' },
-        { value: 'supply', label: 'Supply Chain' },
+        { value: 'supply', label: 'Supply Chain & Logistics' },
+        { value: 'rnd', label: 'R&D / Product' },
         { value: 'other', label: 'Other' }
       ],
       required: true
@@ -176,25 +231,25 @@ export const QUESTIONS = {
           value: 'minimal', 
           label: 'Minimal (< 1,000 records)',
           description: 'Limited historical data, mostly manual tracking',
-          aiIndicators: []
+          aiIndicators: ['GENERATIVE_AI']
         },
         { 
           value: 'moderate', 
           label: 'Moderate (1,000 - 100,000 records)',
           description: 'Reasonable dataset, suitable for basic ML',
-          aiIndicators: ['CLASSIFICATION', 'CLUSTERING']
+          aiIndicators: ['CLASSIFICATION', 'CLUSTERING', 'NLP']
         },
         { 
           value: 'substantial', 
           label: 'Substantial (100,000 - 1M records)',
           description: 'Good foundation for most ML approaches',
-          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION']
+          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION', 'ENSEMBLE', 'RECOMMENDATION']
         },
         { 
           value: 'large', 
           label: 'Large (> 1M records)',
           description: 'Enterprise-scale data, excellent for deep learning',
-          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION', 'COMPUTER_VISION']
+          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION', 'COMPUTER_VISION', 'ENSEMBLE', 'DIMENSIONALITY_REDUCTION', 'REINFORCEMENT']
         }
       ],
       helpText: 'Higher data volumes generally enable more sophisticated AI models.'
@@ -208,31 +263,43 @@ export const QUESTIONS = {
           value: 'structured', 
           label: 'Structured Data (SQL databases, spreadsheets)',
           description: 'Organized data in rows and columns',
-          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'CLUSTERING']
+          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'CLUSTERING', 'ENSEMBLE', 'OPTIMIZATION']
         },
         { 
           value: 'unstructuredText', 
           label: 'Unstructured Text (PDFs, emails, documents)',
           description: 'Free-form text that needs parsing',
-          aiIndicators: ['NLP_EXTRACTION', 'LLM_SUMMARIZATION', 'RAG']
+          aiIndicators: ['NLP', 'GENERATIVE_AI', 'RAG']
         },
         { 
           value: 'semiStructured', 
           label: 'Semi-structured (JSON, XML, logs)',
           description: 'Formatted but flexible data',
-          aiIndicators: ['CLASSIFICATION', 'NLP_EXTRACTION']
+          aiIndicators: ['CLASSIFICATION', 'NLP', 'ANOMALY_DETECTION']
         },
         { 
           value: 'images', 
           label: 'Images or Scanned Documents',
           description: 'Visual data requiring OCR or analysis',
-          aiIndicators: ['COMPUTER_VISION', 'NLP_EXTRACTION']
+          aiIndicators: ['COMPUTER_VISION', 'NLP']
         },
         { 
           value: 'timeSeries', 
           label: 'Time-stamped/Sequential Data',
           description: 'Data with temporal patterns',
-          aiIndicators: ['TIME_SERIES', 'ANOMALY_DETECTION']
+          aiIndicators: ['TIME_SERIES', 'ANOMALY_DETECTION', 'REINFORCEMENT']
+        },
+        { 
+          value: 'graph', 
+          label: 'Network/Relationship Data',
+          description: 'Connections between entities (org charts, transactions)',
+          aiIndicators: ['GRAPH_LEARNING', 'RECOMMENDATION']
+        },
+        { 
+          value: 'highDimensional', 
+          label: 'High-dimensional Data (100+ features)',
+          description: 'Many variables per record',
+          aiIndicators: ['DIMENSIONALITY_REDUCTION', 'ENSEMBLE']
         }
       ],
       helpText: 'Select all that apply. Different data types suggest different AI approaches.'
@@ -246,25 +313,25 @@ export const QUESTIONS = {
           value: 'realtime', 
           label: 'Real-time / Streaming',
           description: 'Continuous data flow requiring immediate processing',
-          aiIndicators: ['ANOMALY_DETECTION', 'CLASSIFICATION']
+          aiIndicators: ['ANOMALY_DETECTION', 'REINFORCEMENT', 'TIME_SERIES']
         },
         { 
           value: 'daily', 
           label: 'Daily Batch',
           description: 'Data processed once per day',
-          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES']
+          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'RECOMMENDATION']
         },
         { 
           value: 'weekly', 
           label: 'Weekly or Monthly',
           description: 'Periodic data updates',
-          aiIndicators: ['REGRESSION', 'CLUSTERING']
+          aiIndicators: ['REGRESSION', 'CLUSTERING', 'OPTIMIZATION']
         },
         { 
           value: 'adhoc', 
           label: 'Ad-hoc / Irregular',
           description: 'No predictable schedule',
-          aiIndicators: ['LLM_SUMMARIZATION', 'RAG']
+          aiIndicators: ['GENERATIVE_AI', 'RAG', 'NLP']
         }
       ],
       helpText: 'Data frequency impacts model retraining needs and solution architecture.'
@@ -278,19 +345,19 @@ export const QUESTIONS = {
           value: 'excellent', 
           label: 'Excellent - Clean, complete, well-documented',
           description: 'Ready for AI implementation',
-          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING']
+          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ENSEMBLE']
         },
         { 
           value: 'good', 
           label: 'Good - Minor gaps, occasional errors',
           description: 'May need some preprocessing',
-          aiIndicators: ['CLASSIFICATION', 'CLUSTERING', 'NLP_EXTRACTION']
+          aiIndicators: ['CLASSIFICATION', 'CLUSTERING', 'NLP', 'ANOMALY_DETECTION']
         },
         { 
           value: 'fair', 
           label: 'Fair - Significant gaps, needs cleaning',
           description: 'Requires data preparation effort',
-          aiIndicators: ['LLM_SUMMARIZATION', 'RAG']
+          aiIndicators: ['GENERATIVE_AI', 'RAG', 'DIMENSIONALITY_REDUCTION']
         },
         { 
           value: 'poor', 
@@ -308,13 +375,13 @@ export const QUESTIONS = {
       id: 'numericPrediction',
       type: 'radio',
       question: 'Does this process involve predicting a specific number or quantity?',
-      subtext: 'Examples: forecasting sales figures, estimating costs, predicting inventory needs',
+      subtext: 'Examples: forecasting sales figures, estimating costs, predicting inventory needs, scoring risk',
       options: [
         { 
           value: 'yes', 
-          label: 'Yes - We need to predict specific values',
+          label: 'Yes - We need to predict specific numerical values',
           description: 'There\'s a clear numerical outcome we want to forecast',
-          aiIndicators: ['REGRESSION', 'TIME_SERIES']
+          aiIndicators: ['REGRESSION', 'TIME_SERIES', 'ENSEMBLE']
         },
         { 
           value: 'sometimes', 
@@ -335,19 +402,19 @@ export const QUESTIONS = {
       id: 'categorization',
       type: 'radio',
       question: 'Does the process involve categorizing or classifying items into distinct groups?',
-      subtext: 'Examples: Approve/Reject decisions, Fraud/Legitimate, High/Medium/Low priority',
+      subtext: 'Examples: Approve/Reject decisions, Fraud/Legitimate, High/Medium/Low priority, Sentiment',
       options: [
         { 
           value: 'binary', 
           label: 'Yes - Binary decisions (Yes/No, Accept/Reject)',
           description: 'Two-choice classification',
-          aiIndicators: ['CLASSIFICATION']
+          aiIndicators: ['CLASSIFICATION', 'ENSEMBLE']
         },
         { 
           value: 'multiclass', 
-          label: 'Yes - Multiple categories',
+          label: 'Yes - Multiple categories (3+ classes)',
           description: 'Three or more possible classifications',
-          aiIndicators: ['CLASSIFICATION']
+          aiIndicators: ['CLASSIFICATION', 'ENSEMBLE']
         },
         { 
           value: 'no', 
@@ -359,6 +426,33 @@ export const QUESTIONS = {
       helpText: 'Classification models can automate decision-making with high accuracy.'
     },
     {
+      id: 'imageAnalysis',
+      type: 'radio',
+      question: 'Does the process involve analyzing images, videos, or visual documents?',
+      subtext: 'Examples: Document OCR, quality inspection, object detection, facial recognition',
+      options: [
+        { 
+          value: 'extensive', 
+          label: 'Yes - Visual analysis is core to the workflow',
+          description: 'Heavy reliance on image/video processing',
+          aiIndicators: ['COMPUTER_VISION']
+        },
+        { 
+          value: 'moderate', 
+          label: 'Moderate - Some visual document processing',
+          description: 'Occasional image analysis needs',
+          aiIndicators: ['COMPUTER_VISION', 'NLP']
+        },
+        { 
+          value: 'no', 
+          label: 'No - No visual data processing',
+          description: 'Process doesn\'t involve images',
+          aiIndicators: []
+        }
+      ],
+      helpText: 'Computer vision can automate visual inspection and document digitization.'
+    },
+    {
       id: 'humanError',
       type: 'radio',
       question: 'Is there a high degree of human error in repetitive calculations or decisions?',
@@ -367,13 +461,13 @@ export const QUESTIONS = {
           value: 'high', 
           label: 'High - Frequent errors causing rework',
           description: 'Manual processes lead to many mistakes',
-          aiIndicators: ['CLASSIFICATION', 'REGRESSION', 'ANOMALY_DETECTION']
+          aiIndicators: ['CLASSIFICATION', 'REGRESSION', 'ANOMALY_DETECTION', 'ENSEMBLE']
         },
         { 
           value: 'moderate', 
           label: 'Moderate - Occasional errors',
           description: 'Some mistakes but manageable',
-          aiIndicators: ['CLASSIFICATION']
+          aiIndicators: ['CLASSIFICATION', 'ENSEMBLE']
         },
         { 
           value: 'low', 
@@ -394,19 +488,19 @@ export const QUESTIONS = {
           value: 'extensive', 
           label: 'Yes - Extensive labeled data available',
           description: 'We track outcomes systematically',
-          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES']
+          aiIndicators: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'ENSEMBLE']
         },
         { 
           value: 'some', 
           label: 'Partial - Some historical data exists',
           description: 'Limited but usable training data',
-          aiIndicators: ['CLASSIFICATION']
+          aiIndicators: ['CLASSIFICATION', 'ENSEMBLE']
         },
         { 
           value: 'none', 
           label: 'No - Outcomes not tracked',
           description: 'Would need to start collecting',
-          aiIndicators: ['CLUSTERING', 'LLM_SUMMARIZATION']
+          aiIndicators: ['CLUSTERING', 'GENERATIVE_AI', 'DIMENSIONALITY_REDUCTION']
         }
       ],
       helpText: 'Labeled data is essential for supervised learning models.'
@@ -424,11 +518,11 @@ export const QUESTIONS = {
           value: 'yes', 
           label: 'Yes - We need to discover natural segments',
           description: 'Want to find hidden groupings in our data',
-          aiIndicators: ['CLUSTERING']
+          aiIndicators: ['CLUSTERING', 'DIMENSIONALITY_REDUCTION']
         },
         { 
           value: 'explore', 
-          label: 'Maybe - Would like to explore',
+          label: 'Maybe - Would like to explore patterns',
           description: 'Open to discovering segments we haven\'t considered',
           aiIndicators: ['CLUSTERING']
         },
@@ -445,13 +539,13 @@ export const QUESTIONS = {
       id: 'anomalyDetection',
       type: 'radio',
       question: 'Is finding rare events or outliers (needles in a haystack) a key challenge?',
-      subtext: 'Examples: Fraud detection, error identification, unusual transactions',
+      subtext: 'Examples: Fraud detection, error identification, unusual transactions, security threats',
       options: [
         { 
           value: 'critical', 
           label: 'Yes - Critical to our process',
           description: 'Missing anomalies has serious consequences',
-          aiIndicators: ['ANOMALY_DETECTION']
+          aiIndicators: ['ANOMALY_DETECTION', 'GRAPH_LEARNING']
         },
         { 
           value: 'helpful', 
@@ -469,6 +563,33 @@ export const QUESTIONS = {
       helpText: 'Anomaly detection excels at finding rare events in large datasets.'
     },
     {
+      id: 'featureComplexity',
+      type: 'radio',
+      question: 'Does your data have many variables (features) that are difficult to analyze together?',
+      subtext: 'Examples: Hundreds of metrics, complex survey responses, sensor readings',
+      options: [
+        { 
+          value: 'yes', 
+          label: 'Yes - High-dimensional data (50+ features)',
+          description: 'Too many variables to analyze manually',
+          aiIndicators: ['DIMENSIONALITY_REDUCTION', 'ENSEMBLE']
+        },
+        { 
+          value: 'moderate', 
+          label: 'Moderate - 10-50 features',
+          description: 'Manageable but complex',
+          aiIndicators: ['DIMENSIONALITY_REDUCTION']
+        },
+        { 
+          value: 'no', 
+          label: 'No - Simple, low-dimensional data',
+          description: 'Few variables, easy to understand',
+          aiIndicators: []
+        }
+      ],
+      helpText: 'Dimensionality reduction helps visualize and simplify complex data.'
+    },
+    {
       id: 'dataExploration',
       type: 'radio',
       question: 'Would visualizing relationships and patterns in your data provide business value?',
@@ -477,13 +598,13 @@ export const QUESTIONS = {
           value: 'yes', 
           label: 'Yes - Need better data insights',
           description: 'Understanding patterns would drive decisions',
-          aiIndicators: ['CLUSTERING', 'ANOMALY_DETECTION']
+          aiIndicators: ['CLUSTERING', 'DIMENSIONALITY_REDUCTION', 'GRAPH_LEARNING']
         },
         { 
           value: 'somewhat', 
           label: 'Somewhat - Nice to have',
           description: 'Could be useful for reporting',
-          aiIndicators: ['CLUSTERING']
+          aiIndicators: ['CLUSTERING', 'DIMENSIONALITY_REDUCTION']
         },
         { 
           value: 'no', 
@@ -500,20 +621,20 @@ export const QUESTIONS = {
     {
       id: 'documentProcessing',
       type: 'radio',
-      question: 'Does the workflow involve reading, summarizing, or extracting data from long documents?',
-      subtext: 'Examples: Contracts, legal documents, research papers, customer emails',
+      question: 'Does the workflow involve reading, summarizing, or extracting data from documents?',
+      subtext: 'Examples: Contracts, legal documents, research papers, customer emails, support tickets',
       options: [
         { 
           value: 'extensive', 
           label: 'Yes - Document processing is core to the workflow',
           description: 'Heavy reliance on document analysis',
-          aiIndicators: ['NLP_EXTRACTION', 'LLM_SUMMARIZATION', 'RAG']
+          aiIndicators: ['NLP', 'GENERATIVE_AI', 'RAG']
         },
         { 
           value: 'moderate', 
           label: 'Moderate - Some document review required',
           description: 'Documents are part of the process',
-          aiIndicators: ['LLM_SUMMARIZATION', 'NLP_EXTRACTION']
+          aiIndicators: ['NLP', 'GENERATIVE_AI']
         },
         { 
           value: 'minimal', 
@@ -522,7 +643,7 @@ export const QUESTIONS = {
           aiIndicators: []
         }
       ],
-      helpText: 'LLMs excel at understanding and extracting information from unstructured documents.'
+      helpText: 'NLP and LLMs excel at understanding and extracting information from unstructured documents.'
     },
     {
       id: 'contentGeneration',
@@ -534,13 +655,13 @@ export const QUESTIONS = {
           value: 'frequently', 
           label: 'Frequently - Significant content creation needs',
           description: 'Regularly producing written content',
-          aiIndicators: ['GENERATIVE_CONTENT']
+          aiIndicators: ['GENERATIVE_AI']
         },
         { 
           value: 'occasionally', 
           label: 'Occasionally - Some content generation',
           description: 'Periodic writing requirements',
-          aiIndicators: ['GENERATIVE_CONTENT', 'LLM_SUMMARIZATION']
+          aiIndicators: ['GENERATIVE_AI', 'NLP']
         },
         { 
           value: 'rarely', 
@@ -561,7 +682,7 @@ export const QUESTIONS = {
           value: 'yes', 
           label: 'Yes - Natural language search would help significantly',
           description: 'Users struggle to find information',
-          aiIndicators: ['RAG']
+          aiIndicators: ['RAG', 'NLP']
         },
         { 
           value: 'maybe', 
@@ -579,31 +700,169 @@ export const QUESTIONS = {
       helpText: 'RAG combines knowledge bases with LLMs for intelligent Q&A systems.'
     },
     {
-      id: 'complexReasoning',
+      id: 'sentimentAnalysis',
       type: 'radio',
-      question: 'Does the process involve complex reasoning across multiple information sources?',
-      subtext: 'Examples: Research synthesis, multi-document analysis, connecting disparate data',
+      question: 'Is understanding sentiment, tone, or intent in text important?',
+      subtext: 'Examples: Customer feedback analysis, social media monitoring, support ticket triage',
       options: [
         { 
           value: 'yes', 
-          label: 'Yes - Complex analysis across sources',
-          description: 'Requires synthesizing diverse information',
-          aiIndicators: ['RAG', 'LLM_SUMMARIZATION']
+          label: 'Yes - Understanding sentiment is important',
+          description: 'Need to gauge emotions or opinions',
+          aiIndicators: ['NLP', 'CLASSIFICATION']
         },
         { 
           value: 'sometimes', 
-          label: 'Sometimes - Occasional complex analysis',
-          description: 'Some cross-referencing needed',
-          aiIndicators: ['LLM_SUMMARIZATION']
+          label: 'Sometimes - Occasional need',
+          description: 'Useful for specific use cases',
+          aiIndicators: ['NLP']
         },
         { 
           value: 'no', 
-          label: 'No - Single source analysis',
-          description: 'Information is straightforward',
+          label: 'No - Not relevant',
+          description: 'Sentiment doesn\'t matter for this process',
           aiIndicators: []
         }
       ],
-      helpText: 'LLMs can connect information across documents and reason about relationships.'
+      helpText: 'NLP can automatically detect sentiment and classify text by intent.'
+    }
+  ],
+
+  specialized: [
+    {
+      id: 'personalization',
+      type: 'radio',
+      question: 'Does the process involve providing personalized suggestions or recommendations?',
+      subtext: 'Examples: Product recommendations, content suggestions, next best action, cross-selling',
+      options: [
+        { 
+          value: 'core', 
+          label: 'Yes - Personalization is core to the process',
+          description: 'Recommendations drive key outcomes',
+          aiIndicators: ['RECOMMENDATION', 'GRAPH_LEARNING']
+        },
+        { 
+          value: 'helpful', 
+          label: 'Would be helpful - Could improve experience',
+          description: 'Not currently doing this but should',
+          aiIndicators: ['RECOMMENDATION']
+        },
+        { 
+          value: 'no', 
+          label: 'No - Not applicable',
+          description: 'No personalization needed',
+          aiIndicators: []
+        }
+      ],
+      helpText: 'Recommendation systems can significantly improve engagement and conversion.'
+    },
+    {
+      id: 'optimization',
+      type: 'radio',
+      question: 'Does the process involve optimizing resource allocation, scheduling, or routing?',
+      subtext: 'Examples: Route optimization, staff scheduling, inventory allocation, portfolio optimization',
+      options: [
+        { 
+          value: 'yes', 
+          label: 'Yes - Optimization is a key challenge',
+          description: 'Need to find optimal solutions under constraints',
+          aiIndicators: ['OPTIMIZATION', 'REINFORCEMENT']
+        },
+        { 
+          value: 'sometimes', 
+          label: 'Sometimes - Occasional optimization needs',
+          description: 'Some decisions could be optimized',
+          aiIndicators: ['OPTIMIZATION']
+        },
+        { 
+          value: 'no', 
+          label: 'No - No optimization required',
+          description: 'Process is straightforward',
+          aiIndicators: []
+        }
+      ],
+      helpText: 'Optimization models can dramatically improve efficiency and reduce costs.'
+    },
+    {
+      id: 'dynamicDecisions',
+      type: 'radio',
+      question: 'Does the process require making sequential decisions that affect future outcomes?',
+      subtext: 'Examples: Dynamic pricing, inventory replenishment, game strategies, robot control',
+      options: [
+        { 
+          value: 'yes', 
+          label: 'Yes - Decisions impact future states',
+          description: 'Actions have long-term consequences',
+          aiIndicators: ['REINFORCEMENT', 'OPTIMIZATION']
+        },
+        { 
+          value: 'somewhat', 
+          label: 'Somewhat - Some sequential dependencies',
+          description: 'Partial feedback loops exist',
+          aiIndicators: ['REINFORCEMENT']
+        },
+        { 
+          value: 'no', 
+          label: 'No - Decisions are independent',
+          description: 'Each decision stands alone',
+          aiIndicators: []
+        }
+      ],
+      helpText: 'Reinforcement learning excels at learning optimal strategies through trial and error.'
+    },
+    {
+      id: 'networkAnalysis',
+      type: 'radio',
+      question: 'Does the process involve analyzing relationships or networks between entities?',
+      subtext: 'Examples: Fraud rings, social networks, supply chain dependencies, org structures',
+      options: [
+        { 
+          value: 'yes', 
+          label: 'Yes - Relationships are key to analysis',
+          description: 'Understanding connections is critical',
+          aiIndicators: ['GRAPH_LEARNING', 'RECOMMENDATION']
+        },
+        { 
+          value: 'sometimes', 
+          label: 'Sometimes - Relationships occasionally matter',
+          description: 'Some network effects exist',
+          aiIndicators: ['GRAPH_LEARNING']
+        },
+        { 
+          value: 'no', 
+          label: 'No - Entities are independent',
+          description: 'No significant relationships to analyze',
+          aiIndicators: []
+        }
+      ],
+      helpText: 'Graph learning can uncover hidden patterns in complex relationship networks.'
+    },
+    {
+      id: 'multipleModels',
+      type: 'radio',
+      question: 'Would combining multiple prediction methods improve accuracy for critical decisions?',
+      subtext: 'Examples: Credit risk scoring, medical diagnosis, fraud prevention with high stakes',
+      options: [
+        { 
+          value: 'yes', 
+          label: 'Yes - Accuracy is critical, want best results',
+          description: 'Willing to invest in complex solutions',
+          aiIndicators: ['ENSEMBLE']
+        },
+        { 
+          value: 'maybe', 
+          label: 'Maybe - Worth exploring',
+          description: 'Could improve important predictions',
+          aiIndicators: ['ENSEMBLE']
+        },
+        { 
+          value: 'no', 
+          label: 'No - Simple models are sufficient',
+          description: 'Accuracy requirements are not extreme',
+          aiIndicators: []
+        }
+      ],
+      helpText: 'Ensemble methods combine models to achieve state-of-the-art accuracy.'
     }
   ],
 
