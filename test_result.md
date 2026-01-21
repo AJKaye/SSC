@@ -122,6 +122,9 @@ frontend:
       - working: true
         agent: "testing"
         comment: "PASSED: NEW FEATURES TESTED - 'View Saved' button is visible and functional on landing page. Successfully navigates to Saved Assessments page. All navigation and UI elements working correctly."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: UPDATED STATS VERIFIED - Landing page now correctly displays '7 Assessment Sections' and '14 AI Methods Covered' (updated from previous 6 sections and 10+ methods). Time estimate updated to '~12min To Complete'. All branding, navigation, and functionality working perfectly with the updated questionnaire structure."
 
   - task: "Questionnaire Wizard Tests"
     implemented: true
