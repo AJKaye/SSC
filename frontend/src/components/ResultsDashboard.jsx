@@ -210,12 +210,10 @@ export const ResultsDashboard = ({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            {assessmentId && onExportPDF && (
-              <Button onClick={onExportPDF} variant="outline" className="gap-2">
-                <FileDown className="w-4 h-4" />
-                PDF
-              </Button>
-            )}
+            <Button onClick={onExportPDF} variant="outline" className="gap-2">
+              <FileDown className="w-4 h-4" />
+              PDF
+            </Button>
             <Button onClick={onExportJSON} className="gap-2">
               <FileJson className="w-4 h-4" />
               JSON
