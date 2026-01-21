@@ -201,6 +201,30 @@ frontend:
         agent: "testing"
         comment: "PASSED: Export functionality implemented and working. PDF and JSON export buttons are present in Results Dashboard. Backend logs confirm successful PDF exports with HTTP 200 OK responses. JSON export includes fallback to local export if server fails. Export functions properly trigger file downloads with appropriate filenames."
 
+  - task: "Advanced AI Methods Section Tests"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/data/questionnaireData.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "PASSED: NEW SECTION VERIFIED - Advanced AI Methods section (section 6) successfully implemented with 5 specialized questions covering: 1) Personalization/Recommendation Systems, 2) Optimization Models, 3) Reinforcement Learning (dynamic decisions), 4) Graph Learning (network analysis), 5) Ensemble Learning (multiple models). All questions include proper AI indicators mapping to specialized methods: RECOMMENDATION, OPTIMIZATION, REINFORCEMENT, GRAPH_LEARNING, and ENSEMBLE. Section appears correctly in step indicator and navigation flow."
+
+  - task: "All 14 AI Methods Coverage Tests"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/data/questionnaireData.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "PASSED: ALL 14 AI METHODS VERIFIED - Complete coverage across 7 sections: Supervised Learning (Regression, Classification, Time Series Forecasting, Computer Vision, Ensemble Learning), Unsupervised Learning (Clustering, Anomaly Detection, Dimensionality Reduction), NLP & Generative AI (Natural Language Processing, Generative AI/LLMs, RAG), Specialized AI (Recommendation Systems, Reinforcement Learning, Graph Learning, Optimization Models). All methods properly mapped to question indicators and result categories."
+
 metadata:
   created_by: "testing_agent"
   version: "1.0"
