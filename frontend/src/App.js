@@ -218,16 +218,28 @@ function App() {
 function calculateResults(answers) {
   const methodScores = {};
   const AI_METHODS = {
-    REGRESSION: { id: 'regression', name: 'Regression Models', category: 'supervised', description: 'Linear/Polynomial regression for predicting continuous values', useCases: ['Sales forecasting', 'Price prediction', 'Demand planning'] },
-    CLASSIFICATION: { id: 'classification', name: 'Classification Models', category: 'supervised', description: 'Random Forest, Logistic Regression for categorizing data', useCases: ['Fraud detection', 'Approval/Rejection', 'Customer churn'] },
-    TIME_SERIES: { id: 'timeSeries', name: 'Time Series Forecasting', category: 'supervised', description: 'ARIMA, Prophet for sequential data prediction', useCases: ['Inventory forecasting', 'Revenue prediction', 'Trend analysis'] },
-    CLUSTERING: { id: 'clustering', name: 'Clustering (K-Means)', category: 'unsupervised', description: 'Group similar items without predefined categories', useCases: ['Customer segmentation', 'Product grouping', 'Market analysis'] },
-    ANOMALY_DETECTION: { id: 'anomalyDetection', name: 'Anomaly Detection', category: 'unsupervised', description: 'Isolation Forests for finding outliers and rare events', useCases: ['Fraud detection', 'Error identification', 'Quality control'] },
-    NLP_EXTRACTION: { id: 'nlpExtraction', name: 'NLP / Text Extraction', category: 'generative', description: 'Extract structured data from unstructured documents', useCases: ['Contract analysis', 'Email parsing', 'Invoice processing'] },
-    LLM_SUMMARIZATION: { id: 'llmSummarization', name: 'LLM Summarization', category: 'generative', description: 'Summarize long documents and extract key insights', useCases: ['Report summarization', 'Meeting notes', 'Research synthesis'] },
-    RAG: { id: 'rag', name: 'RAG (Retrieval-Augmented Generation)', category: 'generative', description: 'Query knowledge bases using natural language', useCases: ['Knowledge search', 'FAQ automation', 'Support chatbots'] },
-    GENERATIVE_CONTENT: { id: 'generativeContent', name: 'Generative AI Content', category: 'generative', description: 'Generate text, code, or creative content', useCases: ['Content creation', 'Code generation', 'Email drafting'] },
-    COMPUTER_VISION: { id: 'computerVision', name: 'Computer Vision', category: 'supervised', description: 'Image and document analysis', useCases: ['Document scanning', 'Quality inspection', 'Image classification'] }
+    // Supervised Learning
+    REGRESSION: { id: 'regression', name: 'Regression Models', category: 'supervised', description: 'Linear/Polynomial regression for predicting continuous numerical values', useCases: ['Sales forecasting', 'Price prediction', 'Demand planning', 'Risk scoring'] },
+    CLASSIFICATION: { id: 'classification', name: 'Classification Models', category: 'supervised', description: 'Random Forest, Logistic Regression, SVM for categorizing data into discrete classes', useCases: ['Fraud detection', 'Approval/Rejection', 'Customer churn', 'Sentiment analysis'] },
+    TIME_SERIES: { id: 'timeSeries', name: 'Time Series Forecasting', category: 'supervised', description: 'ARIMA, Prophet, LSTM for sequential data prediction over time', useCases: ['Inventory forecasting', 'Revenue prediction', 'Trend analysis', 'Capacity planning'] },
+    COMPUTER_VISION: { id: 'computerVision', name: 'Computer Vision', category: 'supervised', description: 'CNN, object detection, OCR for image and video analysis', useCases: ['Document scanning', 'Quality inspection', 'Image classification', 'Facial recognition'] },
+    ENSEMBLE: { id: 'ensemble', name: 'Ensemble Learning', category: 'supervised', description: 'XGBoost, Random Forest, Stacking - combining multiple models for better accuracy', useCases: ['Complex predictions', 'Competition-winning models', 'Risk assessment', 'Credit scoring'] },
+    
+    // Unsupervised Learning
+    CLUSTERING: { id: 'clustering', name: 'Clustering', category: 'unsupervised', description: 'K-Means, DBSCAN, Hierarchical clustering to group similar items', useCases: ['Customer segmentation', 'Product grouping', 'Market analysis', 'Behavior patterns'] },
+    ANOMALY_DETECTION: { id: 'anomalyDetection', name: 'Anomaly Detection', category: 'unsupervised', description: 'Isolation Forests, Autoencoders for finding outliers and rare events', useCases: ['Fraud detection', 'Error identification', 'Quality control', 'Security monitoring'] },
+    DIMENSIONALITY_REDUCTION: { id: 'dimensionalityReduction', name: 'Dimensionality Reduction', category: 'unsupervised', description: 'PCA, t-SNE, UMAP for reducing feature complexity and visualization', useCases: ['Feature engineering', 'Data visualization', 'Noise reduction', 'Compression'] },
+    
+    // Generative AI / NLP
+    NLP: { id: 'nlp', name: 'Natural Language Processing', category: 'generative', description: 'Text analysis, entity extraction, sentiment analysis, language understanding', useCases: ['Contract analysis', 'Email parsing', 'Chatbots', 'Document classification'] },
+    GENERATIVE_AI: { id: 'generativeAI', name: 'Generative AI (LLMs)', category: 'generative', description: 'GPT, Claude, Gemini for text generation, summarization, and reasoning', useCases: ['Content creation', 'Code generation', 'Summarization', 'Question answering'] },
+    RAG: { id: 'rag', name: 'RAG (Retrieval-Augmented Generation)', category: 'generative', description: 'Combine LLMs with knowledge bases for accurate, grounded responses', useCases: ['Enterprise search', 'FAQ automation', 'Support chatbots', 'Knowledge management'] },
+    
+    // Specialized Methods
+    RECOMMENDATION: { id: 'recommendation', name: 'Recommendation Systems', category: 'specialized', description: 'Collaborative filtering, content-based filtering for personalized suggestions', useCases: ['Product recommendations', 'Content personalization', 'Next best action', 'Cross-selling'] },
+    REINFORCEMENT: { id: 'reinforcement', name: 'Reinforcement Learning', category: 'specialized', description: 'Q-Learning, Policy Gradients for learning optimal actions through trial and error', useCases: ['Process optimization', 'Dynamic pricing', 'Resource allocation', 'Robotics control'] },
+    GRAPH_LEARNING: { id: 'graphLearning', name: 'Graph Learning', category: 'specialized', description: 'GNN, Knowledge Graphs for analyzing relationships and network structures', useCases: ['Fraud networks', 'Social analysis', 'Supply chain', 'Knowledge representation'] },
+    OPTIMIZATION: { id: 'optimization', name: 'Optimization Models', category: 'specialized', description: 'Linear programming, genetic algorithms, constraint optimization', useCases: ['Route optimization', 'Resource scheduling', 'Portfolio optimization', 'Inventory management'] }
   };
 
   // Initialize scores
@@ -235,29 +247,61 @@ function calculateResults(answers) {
     methodScores[key] = 0;
   });
 
-  // Question indicator mappings (simplified)
+  // Question indicator mappings for all 7 sections
   const indicatorMappings = {
     dataFoundation: {
-      dataVolume: { substantial: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION'], large: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION', 'COMPUTER_VISION'], moderate: ['CLASSIFICATION', 'CLUSTERING'] },
-      dataStructure: { structured: ['REGRESSION', 'CLASSIFICATION', 'CLUSTERING'], unstructuredText: ['NLP_EXTRACTION', 'LLM_SUMMARIZATION', 'RAG'], images: ['COMPUTER_VISION', 'NLP_EXTRACTION'], timeSeries: ['TIME_SERIES', 'ANOMALY_DETECTION'] },
-      dataQuality: { excellent: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING'], good: ['CLASSIFICATION', 'CLUSTERING', 'NLP_EXTRACTION'] }
+      dataVolume: { 
+        minimal: ['GENERATIVE_AI'],
+        moderate: ['CLASSIFICATION', 'CLUSTERING', 'NLP'], 
+        substantial: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION', 'ENSEMBLE', 'RECOMMENDATION'], 
+        large: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ANOMALY_DETECTION', 'COMPUTER_VISION', 'ENSEMBLE', 'DIMENSIONALITY_REDUCTION', 'REINFORCEMENT'] 
+      },
+      dataStructure: { 
+        structured: ['REGRESSION', 'CLASSIFICATION', 'CLUSTERING', 'ENSEMBLE', 'OPTIMIZATION'], 
+        unstructuredText: ['NLP', 'GENERATIVE_AI', 'RAG'], 
+        semiStructured: ['CLASSIFICATION', 'NLP', 'ANOMALY_DETECTION'],
+        images: ['COMPUTER_VISION', 'NLP'], 
+        timeSeries: ['TIME_SERIES', 'ANOMALY_DETECTION', 'REINFORCEMENT'],
+        graph: ['GRAPH_LEARNING', 'RECOMMENDATION'],
+        highDimensional: ['DIMENSIONALITY_REDUCTION', 'ENSEMBLE']
+      },
+      dataFrequency: {
+        realtime: ['ANOMALY_DETECTION', 'REINFORCEMENT', 'TIME_SERIES'],
+        daily: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'RECOMMENDATION'],
+        weekly: ['REGRESSION', 'CLUSTERING', 'OPTIMIZATION'],
+        adhoc: ['GENERATIVE_AI', 'RAG', 'NLP']
+      },
+      dataQuality: { 
+        excellent: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'CLUSTERING', 'ENSEMBLE'], 
+        good: ['CLASSIFICATION', 'CLUSTERING', 'NLP', 'ANOMALY_DETECTION'],
+        fair: ['GENERATIVE_AI', 'RAG', 'DIMENSIONALITY_REDUCTION']
+      }
     },
     supervised: {
-      numericPrediction: { yes: ['REGRESSION', 'TIME_SERIES'], sometimes: ['REGRESSION'] },
-      categorization: { binary: ['CLASSIFICATION'], multiclass: ['CLASSIFICATION'] },
-      humanError: { high: ['CLASSIFICATION', 'REGRESSION', 'ANOMALY_DETECTION'], moderate: ['CLASSIFICATION'] },
-      historicalOutcomes: { extensive: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES'], some: ['CLASSIFICATION'] }
+      numericPrediction: { yes: ['REGRESSION', 'TIME_SERIES', 'ENSEMBLE'], sometimes: ['REGRESSION'] },
+      categorization: { binary: ['CLASSIFICATION', 'ENSEMBLE'], multiclass: ['CLASSIFICATION', 'ENSEMBLE'] },
+      imageAnalysis: { extensive: ['COMPUTER_VISION'], moderate: ['COMPUTER_VISION', 'NLP'] },
+      humanError: { high: ['CLASSIFICATION', 'REGRESSION', 'ANOMALY_DETECTION', 'ENSEMBLE'], moderate: ['CLASSIFICATION', 'ENSEMBLE'] },
+      historicalOutcomes: { extensive: ['REGRESSION', 'CLASSIFICATION', 'TIME_SERIES', 'ENSEMBLE'], some: ['CLASSIFICATION', 'ENSEMBLE'], none: ['CLUSTERING', 'GENERATIVE_AI', 'DIMENSIONALITY_REDUCTION'] }
     },
     unsupervised: {
-      segmentation: { yes: ['CLUSTERING'], explore: ['CLUSTERING'] },
-      anomalyDetection: { critical: ['ANOMALY_DETECTION'], helpful: ['ANOMALY_DETECTION'] },
-      dataExploration: { yes: ['CLUSTERING', 'ANOMALY_DETECTION'], somewhat: ['CLUSTERING'] }
+      segmentation: { yes: ['CLUSTERING', 'DIMENSIONALITY_REDUCTION'], explore: ['CLUSTERING'] },
+      anomalyDetection: { critical: ['ANOMALY_DETECTION', 'GRAPH_LEARNING'], helpful: ['ANOMALY_DETECTION'] },
+      featureComplexity: { yes: ['DIMENSIONALITY_REDUCTION', 'ENSEMBLE'], moderate: ['DIMENSIONALITY_REDUCTION'] },
+      dataExploration: { yes: ['CLUSTERING', 'DIMENSIONALITY_REDUCTION', 'GRAPH_LEARNING'], somewhat: ['CLUSTERING', 'DIMENSIONALITY_REDUCTION'] }
     },
     generative: {
-      documentProcessing: { extensive: ['NLP_EXTRACTION', 'LLM_SUMMARIZATION', 'RAG'], moderate: ['LLM_SUMMARIZATION', 'NLP_EXTRACTION'] },
-      contentGeneration: { frequently: ['GENERATIVE_CONTENT'], occasionally: ['GENERATIVE_CONTENT', 'LLM_SUMMARIZATION'] },
-      knowledgeQuerying: { yes: ['RAG'], maybe: ['RAG'] },
-      complexReasoning: { yes: ['RAG', 'LLM_SUMMARIZATION'], sometimes: ['LLM_SUMMARIZATION'] }
+      documentProcessing: { extensive: ['NLP', 'GENERATIVE_AI', 'RAG'], moderate: ['NLP', 'GENERATIVE_AI'] },
+      contentGeneration: { frequently: ['GENERATIVE_AI'], occasionally: ['GENERATIVE_AI', 'NLP'] },
+      knowledgeQuerying: { yes: ['RAG', 'NLP'], maybe: ['RAG'] },
+      sentimentAnalysis: { yes: ['NLP', 'CLASSIFICATION'], sometimes: ['NLP'] }
+    },
+    specialized: {
+      personalization: { core: ['RECOMMENDATION', 'GRAPH_LEARNING'], helpful: ['RECOMMENDATION'] },
+      optimization: { yes: ['OPTIMIZATION', 'REINFORCEMENT'], sometimes: ['OPTIMIZATION'] },
+      dynamicDecisions: { yes: ['REINFORCEMENT', 'OPTIMIZATION'], somewhat: ['REINFORCEMENT'] },
+      networkAnalysis: { yes: ['GRAPH_LEARNING', 'RECOMMENDATION'], sometimes: ['GRAPH_LEARNING'] },
+      multipleModels: { yes: ['ENSEMBLE'], maybe: ['ENSEMBLE'] }
     }
   };
 
@@ -283,7 +327,7 @@ function calculateResults(answers) {
   const recommendations = Object.entries(methodScores)
     .filter(([_, score]) => score > 0)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
+    .slice(0, 8)
     .map(([methodId, score]) => ({
       ...AI_METHODS[methodId],
       id: methodId,
