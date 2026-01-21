@@ -12,7 +12,7 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
 ### 1. Landing Page
 - SS&C branded interface with primary blue color (#0077C8)
 - Clear value proposition and feature highlights
-- Quick stats: 6 Assessment Sections, 10+ AI Methods, ~10min completion time
+- Quick stats: **7 Assessment Sections**, **14 AI Methods Covered**, ~12min completion time
 - Call-to-action to start assessment
 - **"View Saved" button** to access saved assessments
 - Sample assessment preview showing expected output
@@ -24,39 +24,48 @@ The AI Diagnostic Questionnaire is a comprehensive, multi-step wizard applicatio
 - **Auto-save functionality** - assessments saved after completing intro section
 - Resume in-progress assessments anytime
 
-### 3. Multi-Step Questionnaire Wizard (6 Sections)
+### 3. Multi-Step Questionnaire Wizard (7 Sections)
 
-#### Section 1: Process Overview
+#### Section 1: Process Overview (3 questions)
 - Process name input (used for report naming)
 - Process description
 - Department selection
 - **Auto-creates assessment in database after completion**
 
-#### Section 2: Data Availability & Quality
+#### Section 2: Data Availability & Quality (4 questions)
 - Data volume assessment (Minimal to Large scale)
-- Data structure types (Structured, Unstructured, Semi-structured, Images, Time Series)
+- Data structure types (Structured, Unstructured, Semi-structured, Images, Time Series, Graph, High-dimensional)
 - Data update frequency
 - Data quality rating
 - **AI Indicators:** Triggers recommendations based on data characteristics
 
-#### Section 3: Decision Making & Prediction (Supervised Learning)
-- Numeric prediction needs → Regression/Time Series
-- Categorization needs → Classification Models
+#### Section 3: Prediction & Classification - Supervised Learning (5 questions)
+- Numeric prediction needs → Regression, Time Series, Ensemble
+- Categorization needs → Classification, Ensemble
+- Image/visual analysis → Computer Vision
 - Human error assessment
 - Historical outcome availability
 
-#### Section 4: Pattern Recognition (Unsupervised Learning)  
-- Segmentation needs → K-Means Clustering
-- Anomaly detection requirements → Isolation Forests
+#### Section 4: Pattern Discovery - Unsupervised Learning (4 questions)
+- Segmentation needs → Clustering, Dimensionality Reduction
+- Anomaly detection requirements → Anomaly Detection, Graph Learning
+- Feature complexity → Dimensionality Reduction
 - Data exploration value
 
-#### Section 5: Content & Reasoning (Generative AI / LLMs)
-- Document processing needs → NLP/LLM Summarization
+#### Section 5: Content & Language - NLP & Generative AI (4 questions)
+- Document processing needs → NLP, Generative AI, RAG
 - Content generation requirements → Generative AI
 - Knowledge base querying → RAG
-- Complex reasoning across sources
+- Sentiment analysis → NLP, Classification
 
-#### Section 6: Impact Assessment
+#### Section 6: Advanced AI Methods - Specialized AI (5 questions)
+- Personalization needs → **Recommendation Systems**
+- Optimization requirements → **Optimization Models**, **Reinforcement Learning**
+- Dynamic sequential decisions → **Reinforcement Learning**
+- Network/relationship analysis → **Graph Learning**
+- Multiple model combinations → **Ensemble Learning**
+
+#### Section 7: Impact Assessment (5 questions)
 - Time spent per week (slider: 0-200 hours)
 - Cost of errors (Critical to Low)
 - Scalability expectations
