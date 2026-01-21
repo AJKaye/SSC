@@ -92,13 +92,14 @@ export const QuestionCard = ({
       </div>
 
       {/* Question Input */}
-      <div className="space-y-4">
+      <div className="space-y-4" onKeyDown={handleKeyDown}>
         {question.type === 'text' && (
           <Input
             value={value || ''}
             onChange={(e) => onChange(e.target.value)}
             placeholder={question.placeholder}
             className="h-12 text-base"
+            onKeyDown={handleKeyDown}
           />
         )}
 
@@ -108,6 +109,13 @@ export const QuestionCard = ({
             onChange={(e) => onChange(e.target.value)}
             placeholder={question.placeholder}
             className="min-h-[120px] text-base resize-none"
+            onKeyDown={(e) => {
+              // Allow Shift+Enter for new line, Enter alone goes to next
+              if (e.key === 'Enter' && !e.shiftKey && onNext) {
+                e.preventDefault();
+                onNext();
+              }
+            }}
           />
         )}
 
