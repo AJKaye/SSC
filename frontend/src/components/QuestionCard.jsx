@@ -26,6 +26,7 @@ export const QuestionCard = ({
   question, 
   value, 
   onChange, 
+  onNext,
   showIndicators = true,
   animationDirection = 'right'
 }) => {
@@ -41,6 +42,14 @@ export const QuestionCard = ({
       // For radio/select, find the selected option's indicators
       const selectedOption = question.options.find(opt => opt.value === value);
       return selectedOption?.aiIndicators || [];
+    }
+  };
+
+  // Handle Enter key to go to next question (Shift+Enter for new line in textarea)
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && onNext) {
+      e.preventDefault();
+      onNext();
     }
   };
 
